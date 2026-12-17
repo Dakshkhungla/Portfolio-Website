@@ -2,7 +2,8 @@ import { Link as LinkR } from 'react-router-dom';
 import styled from 'styled-components';
 
 export const Nav = styled.div`
-    background-color: ${({theme}) => theme.card_light};
+    background-color: ${({theme}) => theme.navBg};
+    border-bottom: 1px solid ${({theme}) => theme.border};
     height: 80px;
     display: flex;
     align-items: center;
@@ -16,22 +17,18 @@ export const Nav = styled.div`
     }
 `;
 export const NavbarContainer = styled.div`
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
+  justify-content: space-between;
   align-items: center;
   height: 60px;
   z-index: 1;
   width: 100%;
   padding: 0 24px;
   max-width: 1200px;
-  @media screen and (max-width: 768px) {
-    display: flex;
-    justify-content: space-between;
-  }
 `;
 
 export const NavLogo = styled(LinkR)`
-    width: auto;
+    width: 80%;    
     padding: 0 6px;
     display: flex;
     justify-content: start;
@@ -47,6 +44,7 @@ export const Span = styled.div`
     font-size: 18px;
 `;
 export const NavItems = styled.ul`
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content:center;
@@ -107,9 +105,10 @@ export const ButtonContainer = styled.div`
   gap: 6px;
   flex-shrink: 0;
   padding: 0 6px;
-  justify-self: end;
+  margin-left: 20px;
   @media screen and (max-width: 768px) {
     gap: 2px;
+    margin-left: 0;
     padding-right: 40px;
   }
 `;
@@ -142,6 +141,33 @@ export const IconLink = styled.a`
   }
 `;
 
+export const ThemeToggle = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  color: ${({ theme }) => theme.text_secondary};
+  font-size: 18px;
+  padding: 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 0.2s ease-in-out, transform 0.2s ease-in-out;
+  :hover,
+  :focus-visible {
+    color: ${({ theme }) => theme.primary};
+    transform: translateY(-1px);
+  }
+  :focus-visible {
+    outline: 2px solid ${({ theme }) => theme.primary};
+    outline-offset: 2px;
+  }
+  @media screen and (max-width: 768px) {
+    font-size: 17px;
+    padding: 4px;
+  }
+`;
+
 
 export const MobileIcon = styled.div`
   display: none;
@@ -167,7 +193,7 @@ export const MobileMenu = styled.div`
     right: 0;
     width: 100%;
     padding: 12px 40px 24px 40px;
-    background: ${({ theme }) => theme.card_light};
+    background: ${({ theme }) => theme.navBg};
     transition: all 0.6s ease-in-out;
     transform: ${({ isOpen }) => (isOpen ? 'translateY(0)' : 'translateY(-100%)')};
     border-radius: 0 0 20px 20px;
