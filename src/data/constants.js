@@ -1,13 +1,9 @@
 export const Bio = {
   name: "Daksh Khungla",
-  roles: [
-    "Java Full Stack Developer",
-    "Backend Developer",
-    ".Net Developer",
-    "Devops Engineer",
-  ],
+  role: "Java Backend Engineer",
   description:
-    "I'm an Java Full Stack Developer with hands-on experience in backend development and DevOps, and a growing interest in Data Engineering and Cloud technologies. I've delivered 6+ freelance projects, and I'm passionate about building scalable, efficient systems while continuously exploring new tools and architectures to solve real-world problems.",
+    "Java backend engineer working on the NSE Mutual Fund platform at NJ Group, building and maintaining services with Spring Boot, Spring MVC and a microservices architecture. I've also built and shipped full-stack side projects with React, and I work with Docker, Jenkins and AWS in my day-to-day.",
+  email: "dakshahir481@gmail.com",
   github: "https://github.com/Dakshkhungla",
   resume: "https://drive.google.com/file/d/1xvaM45I3tfRuL-4HoWwImUU4AbG_IOYY/view?usp=sharing",
   linkedin: "https://www.linkedin.com/in/dakshkhungla/",
@@ -276,17 +272,17 @@ export const education = [
   {
     id: 0,
     img: "https://www.bvmengineering.ac.in/assets/images/bvm-logo-gold.png",
-    school: "Birla Vishvakarma Mahavidhyalay",
+    school: "Birla Vishvakarma Mahavidyalaya",
     date: "Sep 2023 - May 2026",
     grade: "8.51 CPI",
-    desc: "I have currently pursuing my graducation in Bachelor's degree in Information Technology.I am an entusiastic learner and always ready to learn new things.",
+    desc: "I completed my Bachelor's degree in Information Technology at BVM, Anand. I am an enthusiastic learner and always ready to pick up new things.",
     degree: "Bachelor of Technology - BTech, Information Technology",
   },
 
   {
     id: 1,
     img: "https://tolanipolytechnic.ac.in/img/636837872372203726logo.jpeg",
-    school: "Tolani F.G. Polythenic",
+    school: "Tolani F.G. Polytechnic",
     date: "Nov 2020 - Aug 2023",
     grade: "9.76 CGPA",
     desc: "I completed my Diploma in Computer Engineering from Tolani FG Polytechnic. During my time at college, I developed a Desktop Application for Payroll Management that is still in use today. The application effectively manages payroll records with 100% accuracy and adheres to all relevant government norms and regulations, ensuring compliance and reliability in processing employee data.",
@@ -301,7 +297,7 @@ export const projects = [
     date: "2025",
     description:
       "A full stack mutual fund platform built with React.js, Java Spring Boot, and RabbitMQ, bringing together investment, portfolio management, and financial planning into a single application. Features a daily NAV ingestion pipeline that fetches and processes data for 14,000+ mutual fund schemes using scheduled Spring Boot jobs with RabbitMQ Retry Queues and Dead Letter Queues for fault tolerance. Enables users to invest & redeem mutual funds, track portfolios, create goal-based investment plans, analyze risk appetite with portfolio rebalancing, perform SIP/STP/SWP transactions, visualize performance with interactive graphs, explore 14,000+ schemes, view fund manager insights via MFAPI, and access financial calculators.",
-    image: "https://media.licdn.com/dms/image/v2/D4D22AQGLfPewI3AAKQ/feedshare-shrink_480/B4DZ8cS6UzKYAk-/0/1782886148149?e=1786579200&v=beta&t=lfLfmjcuPAOxLPVy0FpzCJLpyMTgwg49uEGnYzjeP7U",
+    image: "/projects/wealthnexus.jpg",
     tags: [
       "React.js",
       "Spring Boot",
@@ -456,4 +452,3 @@ export const TimeLineData = [
   { year: 2020, text: "Shared my projects with the world" },
   { year: 2021, text: "Started my own platform" },
 ];
-

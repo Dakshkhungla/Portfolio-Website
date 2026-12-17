@@ -96,13 +96,40 @@ export const GitHubButton = styled.a`
 `;
 
 export const ButtonContainer = styled.div`
-  width: 80%;  
+  width: auto;
   height: 100%;
   display: flex;
   justify-content: end;
   align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
   padding: 0 6px;
   @media screen and (max-width: 768px) {
+    display: none;
+  }
+`;
+
+export const HeaderLink = styled.a`
+  border: 1.8px solid ${({ theme }) => theme.primary};
+  justify-content: center;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 70%;
+  border-radius: 20px;
+  color: ${({ theme }) => theme.primary};
+  cursor: pointer;
+  padding: 0 14px;
+  font-weight: 500;
+  text-decoration: none;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: all 0.6s ease-in-out;
+  :hover {
+    background: ${({ theme }) => theme.primary};
+    color: ${({ theme }) => theme.white};
+  }
+  @media screen and (max-width: 1200px) {
     display: none;
   }
 `;
@@ -132,7 +159,7 @@ export const MobileMenu = styled.div`
     right: 0;
     width: 100%;
     padding: 12px 40px 24px 40px;
-    background: ${({ theme }) => theme.card_light+99};
+    background: ${({ theme }) => theme.card_light};
     transition: all 0.6s ease-in-out;
     transform: ${({ isOpen }) => (isOpen ? 'translateY(0)' : 'translateY(-100%)')};
     border-radius: 0 0 20px 20px;
