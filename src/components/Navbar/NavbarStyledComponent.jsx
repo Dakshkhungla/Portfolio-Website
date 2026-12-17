@@ -169,19 +169,184 @@ export const ThemeToggle = styled.button`
 `;
 
 
-export const MobileIcon = styled.div`
+export const MobileIcon = styled.button`
   display: none;
   @media screen and (max-width: 768px) {
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     position: absolute;
     top: 0;
     right: 0;
     transform: translate(-100%, 60%);
     font-size: 1.5rem;
     cursor: pointer;
+    border: none;
+    background: none;
+    padding: 0;
     color: ${({ theme }) => theme.text_primary};
+    border-radius: 8px;
+    :focus-visible {
+      outline: 2px solid ${({ theme }) => theme.primary};
+      outline-offset: 2px;
+    }
   }
 `
+
+export const ContactMenu = styled.div`
+  position: relative;
+  display: flex;
+  align-items: center;
+`;
+
+export const ContactMenuButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 18px;
+  border: 1px solid ${({ theme }) => theme.border};
+  background: transparent;
+  color: ${({ theme }) => theme.text_primary};
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s ease-in-out, background 0.2s ease-in-out, border-color 0.2s ease-in-out;
+  svg {
+    font-size: 15px;
+  }
+  .contact-chevron {
+    font-size: 10px;
+    transition: transform 0.2s ease-in-out;
+  }
+  &[aria-expanded='true'] {
+    color: ${({ theme }) => theme.primary};
+    border-color: ${({ theme }) => theme.primary};
+    background: ${({ theme }) => theme.primaryTint};
+  }
+  &[aria-expanded='true'] .contact-chevron {
+    transform: rotate(180deg);
+  }
+  :hover {
+    color: ${({ theme }) => theme.primary};
+    border-color: ${({ theme }) => theme.primary};
+  }
+  :focus-visible {
+    outline: 2px solid ${({ theme }) => theme.primary};
+    outline-offset: 2px;
+  }
+  @media screen and (max-width: 1024px) {
+    .contact-label {
+      display: none;
+    }
+    .contact-chevron {
+      display: none;
+    }
+    width: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+  @media screen and (max-width: 768px) {
+    display: none;
+  }
+`;
+
+export const ContactMenuList = styled.div`
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 208px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px;
+  background: ${({ theme }) => theme.card};
+  border: 1px solid ${({ theme }) => theme.cardBorder};
+  border-radius: 14px;
+  box-shadow: 0 14px 34px ${({ theme }) => theme.shadow};
+  z-index: 50;
+`;
+
+export const ContactMenuItem = styled.a`
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: ${({ theme }) => theme.text_primary};
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease-in-out, background 0.2s ease-in-out;
+  svg {
+    font-size: 15px;
+    color: ${({ theme }) => theme.text_secondary};
+    transition: color 0.2s ease-in-out;
+  }
+  :hover,
+  :focus-visible {
+    color: ${({ theme }) => theme.primary};
+    background: ${({ theme }) => theme.primaryTint};
+  }
+  :hover svg,
+  :focus-visible svg {
+    color: ${({ theme }) => theme.primary};
+  }
+  :focus-visible {
+    outline: 2px solid ${({ theme }) => theme.primary};
+    outline-offset: -2px;
+  }
+`;
+
+export const MobileContact = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding-top: 14px;
+  border-top: 1px solid ${({ theme }) => theme.border};
+`;
+
+export const MobileContactTitle = styled.div`
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: ${({ theme }) => theme.text_muted};
+  padding: 0 12px;
+`;
+
+export const MobileContactLink = styled.a`
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: ${({ theme }) => theme.text_primary};
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease-in-out, background 0.2s ease-in-out;
+  svg {
+    font-size: 15px;
+    color: ${({ theme }) => theme.text_secondary};
+  }
+  :hover,
+  :focus-visible {
+    color: ${({ theme }) => theme.primary};
+    background: ${({ theme }) => theme.primaryTint};
+  }
+  :hover svg,
+  :focus-visible svg {
+    color: ${({ theme }) => theme.primary};
+  }
+  :focus-visible {
+    outline: 2px solid ${({ theme }) => theme.primary};
+    outline-offset: -2px;
+  }
+`;
 
 export const MobileMenu = styled.div`
     display: flex;
