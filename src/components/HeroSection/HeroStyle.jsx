@@ -171,14 +171,21 @@ export const SubTitle = styled.div`
 `;
 
 export const ResumeButton = styled.a`
-    -webkit-appearance: button;
-    -moz-appearance: button;
-    appearance: button;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
     text-decoration: none;
-    width: 95%;
-    max-width: 300px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: auto;
+    min-width: 200px;
+    max-width: 100%;
     text-align: center;
-    padding: 16px 0;
+    white-space: nowrap;
+    line-height: 1.25;
+    padding: 16px 36px;
     color:${({ theme }) => theme.white};
     border-radius: 20px;
     cursor: pointer;
@@ -199,8 +206,53 @@ export const ResumeButton = styled.a`
     
     
     @media (max-width: 640px) {
-        padding: 12px 0;
+        padding: 13px 30px;
         font-size: 18px;
     } 
 
+`;
+
+export const PhotoFrame = styled.div`
+  position: relative;
+  width: 320px;
+  height: 320px;
+  margin: 2rem auto;
+  border-radius: 1.75rem;
+  background: ${({ theme }) => theme.photoFrame};
+  box-shadow: ${({ theme }) => theme.photoFrameShadow};
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: box-shadow 0.3s, transform 0.3s;
+  max-width: 90vw;
+  max-height: 90vw;
+  cursor: pointer;
+
+  &:hover {
+    box-shadow: ${({ theme }) => theme.photoFrameShadowHover};
+    transform: scale(1.03) rotate(-2deg);
+  }
+`;
+
+export const PhotoFrameOverlay = styled.div`
+  position: absolute;
+  inset: 0;
+  background: ${({ theme }) => theme.photoOverlay};
+  opacity: ${({ theme }) => theme.photoOverlayOpacity};
+  z-index: 1;
+  pointer-events: none;
+`;
+
+export const PhotoImg = styled.img`
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border: 2px solid ${({ theme }) => theme.photoBorder};
+  border-radius: 1.75rem;
+  z-index: 2;
+  box-shadow: ${({ theme }) => theme.photoImgShadow};
+  transition: box-shadow 0.2s;
 `;
