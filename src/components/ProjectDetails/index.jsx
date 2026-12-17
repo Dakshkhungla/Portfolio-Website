@@ -159,7 +159,7 @@ const Button = styled.a`
     text-align: center;
     font-size: 16px;
     font-weight: 600;
-    color: ${({ theme }) => theme.text_primary};
+    color: ${({ theme }) => theme.white};
     padding: 12px 16px;
     border-radius: 8px;
     background-color: ${({ theme }) => theme.primary};
@@ -174,7 +174,8 @@ const Button = styled.a`
     text-decoration: none;
     transition: all 0.5s ease;
     &:hover {
-        background-color: ${({ theme }) => theme.primary + 99};
+        background-color: ${({ theme }) => theme.primary};
+        filter: brightness(0.9);
     }
     @media only screen and (max-width: 600px) {
         font-size: 12px;
