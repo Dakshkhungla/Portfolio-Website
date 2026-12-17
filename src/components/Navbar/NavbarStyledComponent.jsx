@@ -116,7 +116,7 @@ export const ButtonContainer = styled.div`
   @media screen and (max-width: 768px) {
     gap: 2px;
     margin-left: 0;
-    padding-right: 40px;
+    padding-right: 6px;
   }
 `;
 
@@ -171,7 +171,11 @@ export const ThemeToggle = styled.button`
   }
   @media screen and (max-width: 768px) {
     font-size: 17px;
-    padding: 4px;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0;
   }
 `;
 
@@ -182,17 +186,22 @@ export const MobileIcon = styled.button`
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    position: absolute;
-    top: 0;
-    right: 0;
-    transform: translate(-100%, 60%);
-    font-size: 1.5rem;
-    cursor: pointer;
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0;
     border: none;
     background: none;
-    padding: 0;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
     color: ${({ theme }) => theme.text_primary};
     border-radius: 8px;
+    :hover {
+      color: ${({ theme }) => theme.primary};
+    }
     :focus-visible {
       outline: 2px solid ${({ theme }) => theme.primary};
       outline-offset: 2px;
