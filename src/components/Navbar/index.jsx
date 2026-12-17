@@ -1,21 +1,21 @@
 import React from 'react'
-import { Nav, NavLink, NavbarContainer, NavLogo, NavItems, IconLink, ButtonContainer, MobileIcon, MobileMenu, MobileLink } from './NavbarStyledComponent'
-import { FaBars, FaLinkedinIn, FaEnvelope, FaGithub } from 'react-icons/fa';
+import { Nav, NavLink, NavbarContainer, NavLogo, NavItems, IconLink, ThemeToggle, ButtonContainer, MobileIcon, MobileMenu, MobileLink } from './NavbarStyledComponent'
+import { FaBars, FaLinkedinIn, FaEnvelope, FaGithub, FaSun, FaMoon } from 'react-icons/fa';
 import { Bio } from '../../data/constants';
 import { useTheme } from 'styled-components';
 
-const Navbar = () => {
+const Navbar = ({ mode = 'dark', onToggleTheme }) => {
   const [isOpen, setIsOpen] = React.useState(false);
   const theme = useTheme()
   return (
     <Nav>
       <NavbarContainer>
       <NavLogo to='/'>
-      <div style={{ color: "rgb(133, 76, 230)" }} className="sc-guDLey kzRRTg">&lt;</div>
-<span  style={{ color: "white" }}>Daksh</span>
-<div style={{ color: "rgb(133, 76, 230)" }}>/</div>
-<span style={{ color: "white" }}>Khungla</span>
-<div style={{ color: "rgb(133, 76, 230)" }} className="sc-guDLey kzRRTg">&gt;</div>
+      <div style={{ color: theme.primary }} className="sc-guDLey kzRRTg">&lt;</div>
+<span  style={{ color: theme.text_primary }}>Daksh</span>
+<div style={{ color: theme.primary }}>/</div>
+<span style={{ color: theme.text_primary }}>Khungla</span>
+<div style={{ color: theme.primary }} className="sc-guDLey kzRRTg">&gt;</div>
 </NavLogo>
 
         <MobileIcon>
@@ -41,6 +41,15 @@ const Navbar = () => {
           <IconLink href={Bio.github} target="_blank" rel="noopener noreferrer" aria-label={`${Bio.name} on GitHub`} title="GitHub">
             <FaGithub aria-hidden="true" />
           </IconLink>
+          <ThemeToggle
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={mode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            aria-pressed={mode === 'light'}
+            title={mode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+          >
+            {mode === 'dark' ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />}
+          </ThemeToggle>
         </ButtonContainer>
         {
           isOpen &&
