@@ -19,6 +19,13 @@ export const Wrapper = styled.div`
     flex-direction: column;
     width: 100%;
     max-width: 1350px;
+    @media (min-width: 1440px) {
+      max-width: 1400px;
+    }
+    @media (min-width: 1920px) {
+      max-width: 1680px;
+    }
+
     padding: 10px 0px 100px 0;
     gap: 12px;
     @media (max-width: 960px) {
