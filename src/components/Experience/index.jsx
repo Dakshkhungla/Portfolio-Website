@@ -31,6 +31,13 @@ const Wrapper = styled.div`
     flex-direction: column;
     width: 100%;
     max-width: 1350px;
+    @media (min-width: 1440px) {
+      max-width: 1400px;
+    }
+    @media (min-width: 1920px) {
+      max-width: 1680px;
+    }
+
     padding: 80px 0;
     gap: 12px;
     @media (max-width: 960px) {
@@ -64,6 +71,13 @@ const Desc = styled.div`
 const TimelineSection = styled.div`
     width: 100%;
     max-width: 1000px;
+    @media (min-width: 1440px) {
+      max-width: 1080px;
+    }
+    @media (min-width: 1920px) {
+      max-width: 1240px;
+    }
+
     margin-top: 10px;
     display: flex;
     flex-direction: column;
