@@ -68,6 +68,7 @@ const HeroSection = () => {
         width: "100%",
         height: "100%",
         objectFit: "cover",
+        objectPosition: "50% 18%",
         borderRadius: "1.75rem",
         zIndex: 2,
         boxShadow: "0 1.5px 8px #ff57332c",

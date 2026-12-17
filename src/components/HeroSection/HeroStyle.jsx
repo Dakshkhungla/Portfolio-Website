@@ -140,12 +140,16 @@ export const TextLoop = styled.div`
   }
   @media (max-width: 640px) {
     font-size: 22px;
-    line-height: 48px;
+    line-height: 34px;
     margin-bottom: 16px;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
   }
 `;
 
 export const Span = styled.span`
+  white-space: normal;
   color: ${({ theme }) => theme.primary};
   cursor: pointer;
 `;
