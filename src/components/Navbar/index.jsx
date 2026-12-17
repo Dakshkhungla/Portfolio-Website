@@ -1,12 +1,74 @@
 import React from 'react'
-import { Nav, NavLink, NavbarContainer, NavLogo, NavItems, IconLink, ThemeToggle, ButtonContainer, MobileIcon, MobileMenu, MobileLink } from './NavbarStyledComponent'
-import { FaBars, FaLinkedinIn, FaEnvelope, FaGithub, FaSun, FaMoon } from 'react-icons/fa';
+import {
+  Nav,
+  NavLink,
+  NavbarContainer,
+  NavLogo,
+  NavItems,
+  ThemeToggle,
+  ButtonContainer,
+  MobileIcon,
+  MobileMenu,
+  MobileLink,
+  ContactMenu,
+  ContactMenuButton,
+  ContactMenuList,
+  ContactMenuItem,
+  MobileContact,
+  MobileContactTitle,
+  MobileContactLink,
+} from './NavbarStyledComponent'
+import { FaBars, FaLinkedinIn, FaEnvelope, FaGithub, FaSun, FaMoon, FaChevronDown } from 'react-icons/fa';
 import { Bio } from '../../data/constants';
 import { useTheme } from 'styled-components';
 
+const contactLinks = [
+  { key: 'email', label: 'Email', href: `mailto:${Bio.email}`, Icon: FaEnvelope, external: false },
+  { key: 'linkedin', label: 'LinkedIn', href: Bio.linkedin, Icon: FaLinkedinIn, external: true },
+  { key: 'github', label: 'GitHub', href: Bio.github, Icon: FaGithub, external: true },
+];
+
 const Navbar = ({ mode = 'dark', onToggleTheme }) => {
   const [isOpen, setIsOpen] = React.useState(false);
+  const [contactOpen, setContactOpen] = React.useState(false);
+  const contactMenuRef = React.useRef(null);
+  const contactTriggerRef = React.useRef(null);
+  const mobileTriggerRef = React.useRef(null);
   const theme = useTheme()
+
+  React.useEffect(() => {
+    if (!contactOpen) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setContactOpen(false);
+        if (contactTriggerRef.current) contactTriggerRef.current.focus();
+      }
+    };
+    const onPointerDown = (event) => {
+      if (contactMenuRef.current && !contactMenuRef.current.contains(event.target)) {
+        setContactOpen(false);
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, [contactOpen]);
+
+  React.useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+        if (mobileTriggerRef.current) mobileTriggerRef.current.focus();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [isOpen]);
+
   return (
     <Nav>
       <NavbarContainer>
@@ -14,14 +76,22 @@ const Navbar = ({ mode = 'dark', onToggleTheme }) => {
       <div style={{ color: theme.primary }} className="sc-guDLey kzRRTg">&lt;</div>
 <span  style={{ color: theme.text_primary }}>Daksh</span>
 <div style={{ color: theme.primary }}>/</div>
-<span style={{ color: theme.text_primary }}>Khungla</span>
+<span  style={{ color: theme.text_primary }}>Khungla</span>
 <div style={{ color: theme.primary }} className="sc-guDLey kzRRTg">&gt;</div>
 </NavLogo>
 
-        <MobileIcon>
-          <FaBars onClick={() => {
+        <MobileIcon
+          type="button"
+          ref={mobileTriggerRef}
+          aria-label="Menu"
+          aria-haspopup="true"
+          aria-expanded={isOpen}
+          aria-controls="mobile-menu"
+          onClick={() => {
             setIsOpen(!isOpen)
-          }} />
+          }}
+        >
+          <FaBars aria-hidden="true" />
         </MobileIcon>
         <NavItems>
           <NavLink href="#about">About</NavLink>
@@ -32,15 +102,36 @@ const Navbar = ({ mode = 'dark', onToggleTheme }) => {
           <NavLink href='#certifications'>Certifications</NavLink>
         </NavItems>
         <ButtonContainer>
-          <IconLink href={`mailto:${Bio.email}`} aria-label={`Email ${Bio.name}`} title={`Email ${Bio.name}`}>
-            <FaEnvelope aria-hidden="true" />
-          </IconLink>
-          <IconLink href={Bio.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${Bio.name} on LinkedIn`} title="LinkedIn">
-            <FaLinkedinIn aria-hidden="true" />
-          </IconLink>
-          <IconLink href={Bio.github} target="_blank" rel="noopener noreferrer" aria-label={`${Bio.name} on GitHub`} title="GitHub">
-            <FaGithub aria-hidden="true" />
-          </IconLink>
+          <ContactMenu ref={contactMenuRef}>
+            <ContactMenuButton
+              type="button"
+              ref={contactTriggerRef}
+              aria-label="Contact links"
+              aria-haspopup="true"
+              aria-expanded={contactOpen}
+              aria-controls="contact-menu"
+              onClick={() => setContactOpen(!contactOpen)}
+            >
+              <FaEnvelope aria-hidden="true" />
+              <span className="contact-label">Contact</span>
+              <FaChevronDown aria-hidden="true" className="contact-chevron" />
+            </ContactMenuButton>
+            {contactOpen && (
+              <ContactMenuList id="contact-menu" role="group" aria-label="Contact links">
+                {contactLinks.map(({ key, label, href, Icon, external }) => (
+                  <ContactMenuItem
+                    key={key}
+                    href={href}
+                    onClick={() => setContactOpen(false)}
+                    {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  >
+                    <Icon aria-hidden="true" />
+                    <span>{label}</span>
+                  </ContactMenuItem>
+                ))}
+              </ContactMenuList>
+            )}
+          </ContactMenu>
           <ThemeToggle
             type="button"
             onClick={onToggleTheme}
@@ -53,7 +144,7 @@ const Navbar = ({ mode = 'dark', onToggleTheme }) => {
         </ButtonContainer>
         {
           isOpen &&
-          <MobileMenu isOpen={isOpen}>
+          <MobileMenu id="mobile-menu" isOpen={isOpen}>
             <MobileLink href="#about" onClick={() => {
               setIsOpen(!isOpen)
             }}>About</MobileLink>
@@ -72,11 +163,25 @@ const Navbar = ({ mode = 'dark', onToggleTheme }) => {
             <MobileLink href='#certifications' onClick={() => {
               setIsOpen(!isOpen)
             }}>Certifications</MobileLink>
+            <MobileContact>
+              <MobileContactTitle>Contact</MobileContactTitle>
+              {contactLinks.map(({ key, label, href, Icon, external }) => (
+                <MobileContactLink
+                  key={key}
+                  href={href}
+                  onClick={() => setIsOpen(false)}
+                  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  <Icon aria-hidden="true" />
+                  <span>{label}</span>
+                </MobileContactLink>
+              ))}
+            </MobileContact>
           </MobileMenu>
         }
       </NavbarContainer>
     </Nav>
   )
 }
-  
+
 export default Navbar
