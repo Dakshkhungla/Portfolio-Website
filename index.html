@@ -12,6 +12,20 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/Daksh.jpeg" />
   <link rel="canonical" href="https://dakshkhungla.netlify.app/" />
 
+  <!-- Set the theme before first paint so there is no flash of the wrong theme -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('theme');
+        var mode = stored === 'light' ? 'light' : 'dark';
+        var root = document.documentElement;
+        root.setAttribute('data-theme', mode);
+        root.style.colorScheme = mode;
+        root.style.backgroundColor = mode === 'light' ? '#F7F7FB' : '#1C1C27';
+      } catch (e) { /* storage blocked: the app falls back to dark */ }
+    })();
+  </script>
+
   <!-- Open Graph for social sharing -->
   <meta property="og:title" content="Daksh Khungla | Portfolio" />
   <meta property="og:description"
