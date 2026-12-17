@@ -19,6 +19,13 @@ align-items: center;
 flex-direction: column;
 width: 100%;
 max-width: 1100px;
+@media (min-width: 1440px) {
+  max-width: 1240px;
+}
+@media (min-width: 1920px) {
+  max-width: 1480px;
+}
+
 gap: 12px;
 @media (max-width: 960px) {
     flex-direction: column;
