@@ -80,19 +80,6 @@ const Navbar = ({ mode = 'dark', onToggleTheme }) => {
 <div style={{ color: theme.primary }} className="sc-guDLey kzRRTg">&gt;</div>
 </NavLogo>
 
-        <MobileIcon
-          type="button"
-          ref={mobileTriggerRef}
-          aria-label="Menu"
-          aria-haspopup="true"
-          aria-expanded={isOpen}
-          aria-controls="mobile-menu"
-          onClick={() => {
-            setIsOpen(!isOpen)
-          }}
-        >
-          <FaBars aria-hidden="true" />
-        </MobileIcon>
         <NavItems>
           <NavLink href="#about">About</NavLink>
           <NavLink href='#skills'>Skills</NavLink>
@@ -141,6 +128,19 @@ const Navbar = ({ mode = 'dark', onToggleTheme }) => {
           >
             {mode === 'dark' ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />}
           </ThemeToggle>
+          <MobileIcon
+            type="button"
+            ref={mobileTriggerRef}
+            aria-label="Menu"
+            aria-haspopup="true"
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+            onClick={() => {
+              setIsOpen(!isOpen)
+            }}
+          >
+            <FaBars aria-hidden="true" />
+          </MobileIcon>
         </ButtonContainer>
         {
           isOpen &&
