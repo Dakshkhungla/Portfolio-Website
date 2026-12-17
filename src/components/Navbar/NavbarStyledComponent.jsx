@@ -101,36 +101,42 @@ export const ButtonContainer = styled.div`
   display: flex;
   justify-content: end;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
   flex-shrink: 0;
   padding: 0 6px;
+  margin-left: 20px;
   @media screen and (max-width: 768px) {
-    display: none;
+    gap: 2px;
+    margin-left: 0;
+    padding-right: 40px;
   }
 `;
 
-export const HeaderLink = styled.a`
-  border: 1.8px solid ${({ theme }) => theme.primary};
-  justify-content: center;
-  display: flex;
+export const IconLink = styled.a`
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 70%;
-  border-radius: 20px;
-  color: ${({ theme }) => theme.primary};
+  justify-content: center;
+  border: none;
+  background: none;
+  color: ${({ theme }) => theme.text_secondary};
+  font-size: 20px;
+  padding: 6px;
+  border-radius: 8px;
   cursor: pointer;
-  padding: 0 14px;
-  font-weight: 500;
   text-decoration: none;
-  font-size: 14px;
-  white-space: nowrap;
-  transition: all 0.6s ease-in-out;
-  :hover {
-    background: ${({ theme }) => theme.primary};
-    color: ${({ theme }) => theme.white};
+  transition: color 0.2s ease-in-out, transform 0.2s ease-in-out;
+  :hover,
+  :focus-visible {
+    color: ${({ theme }) => theme.primary};
+    transform: translateY(-1px);
   }
-  @media screen and (max-width: 1200px) {
-    display: none;
+  :focus-visible {
+    outline: 2px solid ${({ theme }) => theme.primary};
+    outline-offset: 2px;
+  }
+  @media screen and (max-width: 768px) {
+    font-size: 18px;
+    padding: 4px;
   }
 `;
 
