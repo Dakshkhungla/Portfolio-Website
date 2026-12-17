@@ -7,6 +7,12 @@ export const HeroContainer = styled.div`
   justify-content: center;
   position: relative;
   padding: 80px 30px;
+  @media (min-width: 1440px) {
+    padding: 96px 40px;
+  }
+  @media (min-width: 1920px) {
+    padding: 112px 48px;
+  }
   @media (max-width: 960px) {
     padding: 66px 16px;
   }
@@ -29,6 +35,12 @@ export const HeroBg = styled.div`
   width: 100%;
   height: 100%;
   max-width: 1360px;
+  @media (min-width: 1440px) {
+    max-width: 1480px;
+  }
+  @media (min-width: 1920px) {
+    max-width: 1720px;
+  }
   overflow: hidden;
   padding: 0 30px;
   top: 50%;
@@ -49,6 +61,13 @@ export const HeroInnerContainer = styled.div`
   align-items: center;
   width: 100%;
   max-width: 1100px;
+
+  @media (min-width: 1440px) {
+    max-width: 1240px;
+  }
+  @media (min-width: 1920px) {
+    max-width: 1480px;
+  }
 
   @media (max-width: 960px) {
     flex-direction: column;
@@ -117,6 +136,14 @@ export const Title = styled.div`
   font-size: 50px;
   color: ${({ theme }) => theme.text_primary};
   line-height: 68px;
+  @media (min-width: 1440px) {
+    font-size: 58px;
+    line-height: 76px;
+  }
+  @media (min-width: 1920px) {
+    font-size: 66px;
+    line-height: 86px;
+  }
   @media (max-width: 960px) {
     text-align: center;
   }
@@ -131,6 +158,14 @@ export const Title = styled.div`
 export const TextLoop = styled.div`
   font-weight: 600;
   font-size: 32px;
+  @media (min-width: 1440px) {
+    font-size: 36px;
+    line-height: 76px;
+  }
+  @media (min-width: 1920px) {
+    font-size: 40px;
+    line-height: 86px;
+  }
   display: flex;
   gap: 12px;
   color: ${({ theme }) => theme.text_primary};
@@ -158,6 +193,16 @@ export const SubTitle = styled.div`
   font-size: 20px;
   line-height: 32px;
   margin-bottom: 42px;
+  @media (min-width: 1440px) {
+    font-size: 22px;
+    line-height: 34px;
+    margin-bottom: 48px;
+  }
+  @media (min-width: 1920px) {
+    font-size: 24px;
+    line-height: 36px;
+    margin-bottom: 56px;
+  }
   color: ${({ theme }) => theme.text_body};
 
   @media (max-width: 960px) {
@@ -216,6 +261,14 @@ export const PhotoFrame = styled.div`
   position: relative;
   width: 320px;
   height: 320px;
+  @media (min-width: 1440px) {
+    width: 380px;
+    height: 380px;
+  }
+  @media (min-width: 1920px) {
+    width: 440px;
+    height: 440px;
+  }
   margin: 2rem auto;
   border-radius: 1.75rem;
   background: ${({ theme }) => theme.photoFrame};

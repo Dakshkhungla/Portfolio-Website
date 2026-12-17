@@ -17,6 +17,13 @@ const FooterContainer = styled.div`
 const FooterWrapper = styled.footer`
   width: 100%;
   max-width: 1200px;
+  @media (min-width: 1440px) {
+    max-width: 1320px;
+  }
+  @media (min-width: 1920px) {
+    max-width: 1560px;
+  }
+
   display: flex;
   flex-direction: column;
   gap: 14px;
