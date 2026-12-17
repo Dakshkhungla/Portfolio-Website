@@ -25,6 +25,13 @@ export const NavbarContainer = styled.div`
   width: 100%;
   padding: 0 24px;
   max-width: 1200px;
+  @media (min-width: 1440px) {
+    max-width: 1320px;
+  }
+  @media (min-width: 1920px) {
+    max-width: 1600px;
+  }
+
 `;
 
 export const NavLogo = styled(LinkR)`
