@@ -9,7 +9,7 @@ export const Bio = {
   description:
     "I'm an Java Full Stack Developer with hands-on experience in backend development and DevOps, and a growing interest in Data Engineering and Cloud technologies. I've delivered 6+ freelance projects, and I'm passionate about building scalable, efficient systems while continuously exploring new tools and architectures to solve real-world problems.",
   github: "https://github.com/Dakshkhungla",
-  resume: "https://drive.google.com/file/d/1PosB0XenVDdBwkgZERWT9NkK7RHxYjPD/view?usp=sharing",
+  resume: "https://drive.google.com/file/d/1xvaM45I3tfRuL-4HoWwImUU4AbG_IOYY/view?usp=sharing",
   linkedin: "https://www.linkedin.com/in/dakshkhungla/",
   insta: "https://www.instagram.com/dakshkhungla/",
 };
@@ -456,3 +456,4 @@ export const TimeLineData = [
   { year: 2020, text: "Shared my projects with the world" },
   { year: 2021, text: "Started my own platform" },
 ];
+
