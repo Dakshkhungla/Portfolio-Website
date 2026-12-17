@@ -16,18 +16,22 @@ export const Nav = styled.div`
     }
 `;
 export const NavbarContainer = styled.div`
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   height: 60px;
   z-index: 1;
   width: 100%;
   padding: 0 24px;
   max-width: 1200px;
+  @media screen and (max-width: 768px) {
+    display: flex;
+    justify-content: space-between;
+  }
 `;
 
 export const NavLogo = styled(LinkR)`
-    width: 80%;    
+    width: auto;
     padding: 0 6px;
     display: flex;
     justify-content: start;
@@ -43,7 +47,6 @@ export const Span = styled.div`
     font-size: 18px;
 `;
 export const NavItems = styled.ul`
-    width: 100%;
     display: flex;
     align-items: center;
     justify-content:center;
@@ -104,10 +107,9 @@ export const ButtonContainer = styled.div`
   gap: 6px;
   flex-shrink: 0;
   padding: 0 6px;
-  margin-left: 20px;
+  justify-self: end;
   @media screen and (max-width: 768px) {
     gap: 2px;
-    margin-left: 0;
     padding-right: 40px;
   }
 `;
