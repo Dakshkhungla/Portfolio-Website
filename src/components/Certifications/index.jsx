@@ -54,8 +54,8 @@ const CertificationBox = styled.div`
     width: 100%;
     max-width: 500px;
     background: ${({ theme }) => theme.card};
-    border: 0.1px solid #854CE6;
-    box-shadow: rgba(23, 92, 230, 0.15) 0px 4px 24px;
+    border: 1px solid ${({ theme }) => theme.cardBorder};
+    box-shadow: 0px 4px 24px ${({ theme }) => theme.shadow};
     border-radius: 16px;
     padding: 18px 36px;
     transition: transform 0.3s ease, box-shadow 0.3s ease;

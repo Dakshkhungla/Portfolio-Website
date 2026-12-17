@@ -1,5 +1,5 @@
 import { ThemeProvider } from "styled-components";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { darkTheme, lightTheme } from './utils/Themes.js'
 import Navbar from "./components/Navbar";
 import './App.css';
@@ -26,13 +26,39 @@ const Wrapper = styled.div`
   width: 100%;
   clip-path: polygon(0 0, 100% 0, 100% 100%,30% 98%, 0 100%);
 `
+const getInitialMode = () => {
+  try {
+    const stored = localStorage.getItem('theme');
+    if (stored === 'light' || stored === 'dark') return stored;
+  } catch (e) {
+    // localStorage unavailable: fall through to the default
+  }
+  return 'dark';
+};
+
 function App() {
-  const [darkMode] = useState(true);
+  const [mode, setMode] = useState(getInitialMode);
   const [openModal, setOpenModal] = useState({ state: false, project: null });
+  const theme = mode === 'dark' ? darkTheme : lightTheme;
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.setAttribute('data-theme', mode);
+    root.style.colorScheme = mode;
+    root.style.backgroundColor = theme.bg;
+    try {
+      localStorage.setItem('theme', mode);
+    } catch (e) {
+      // storage blocked: the choice just will not persist
+    }
+  }, [mode, theme.bg]);
+
+  const toggleTheme = () => setMode((current) => (current === 'dark' ? 'light' : 'dark'));
+
   return (
-    <ThemeProvider theme={darkMode ? darkTheme : lightTheme}>
+    <ThemeProvider theme={theme}>
       <Router >
-        <Navbar />
+        <Navbar mode={mode} onToggleTheme={toggleTheme} />
         <Body>
           <HeroSection />
           <Wrapper>

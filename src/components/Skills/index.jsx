@@ -60,8 +60,8 @@ const Skill = styled.div`
   width: 100%;
   max-width: 500px;
   background: ${({ theme }) => theme.card};
-  border: 0.1px solid #854CE6;
-  box-shadow: rgba(23, 92, 230, 0.15) 0px 4px 24px;
+  border: 1px solid ${({ theme }) => theme.cardBorder};
+  box-shadow: 0px 4px 24px ${({ theme }) => theme.shadow};
   border-radius: 16px;
   padding: 18px 36px;
   @media (max-width: 768px) {
@@ -95,8 +95,8 @@ const SkillList = styled.div`
 const SkillItem = styled.div`
   font-size: 16px;
   font-weight: 400;
-  color: ${({ theme }) => theme.text_primary + 80};
-  border: 1px solid ${({ theme }) => theme.text_primary + 80};
+  color: ${({ theme }) => theme.text_muted};
+  border: 1px solid ${({ theme }) => theme.border};
   border-radius: 12px;
   padding: 12px 16px;
   display: flex;
